@@ -92,6 +92,11 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<EPalStatusID> GetDisableAddStatusIDs() const;
     
+private:
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void EndStatus_ToAll(EPalStatusID StatusID);
+    
+public:
     UFUNCTION(BlueprintCallable)
     void EndPlay(const TEnumAsByte<EEndPlayReason::Type> EndPlayReason);
     

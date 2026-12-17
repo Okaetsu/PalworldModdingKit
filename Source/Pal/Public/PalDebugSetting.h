@@ -19,8 +19,8 @@
 #include "PalDataTableRowName_PassiveSkillData.h"
 #include "PalDebugAttachPassiveSkillInfo.h"
 #include "PalDebugItemCreateInfo.h"
-#include "PalDebugOtomoPalInfo.h"
 #include "PalDebugPalCaptureInfo.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalStaticItemIdAndNum.h"
 #include "Templates/SubclassOf.h"
 #include "PalDebugSetting.generated.h"
@@ -99,7 +99,7 @@ public:
     int32 ForceFixTalent;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalDebugOtomoPalInfo> DefaultOtomoPal;
+    TArray<FPalOtomoPalSpawnInfo> DefaultOtomoPal;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FPalDebugPalCaptureInfo> DefaultCapturePalInfos;
@@ -205,6 +205,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsEnableClimbing;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIsDisableClimbStartNoInputGuard;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsDisableFallDamage;
@@ -519,6 +522,12 @@ public:
     int32 OtomoFixedStatus_Attack;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIgnoreWazaTargetSocket;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bDisableApproachWaterPlaneTrace;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bNotConsumeMaterialsInCraft;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -663,6 +672,9 @@ public:
     bool bPassiveSkill_LifeSteal_DisplayRecoverHp;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bPrintLogEquipPassiveAssignFailed;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bLogMapObjectFailedSpawn;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -670,6 +682,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bShowMapObjectStatus;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bShowWeakPointDebug;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bShowMapObjectFoliageStatus;
@@ -763,6 +778,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalACEWordFilterAPIType ForceWordFilterAPIType_ACE;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bForceShowWindowsHandheldVirtualKeyboard;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<int32> ForceDisplayPaldexIndex;
@@ -888,7 +906,7 @@ public:
     bool bIsUseClientOtomoSetting;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalDebugOtomoPalInfo> DefaultOtomoPalForClient;
+    TArray<FPalOtomoPalSpawnInfo> DefaultOtomoPalForClient;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsForcedSynchronizedMapObject;
@@ -1122,6 +1140,9 @@ public:
     bool EnableBossBattleHard;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool EnableBossBattleUltra;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bLoadWorldOptionInTestLevel;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -1240,6 +1261,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bEnableABPLean;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 LocalControllerIDRemap;
     
     UPalDebugSetting();
 

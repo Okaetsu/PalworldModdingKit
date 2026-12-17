@@ -49,6 +49,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_MissionCompleteDateTime, meta=(AllowPrivateAccess=true))
     FDateTime MissionCompleteDateTime;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    int32 AdditionalRewardPercentage;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalUserWidgetOverlayUI> MissionSelectUI;
     
@@ -61,6 +64,9 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 private:
+    UFUNCTION(BlueprintCallable)
+    void RequestUnselectMyCharacters_ServerInternal(const int32 RequestPlayerId);
+    
     UFUNCTION(BlueprintCallable)
     void RequestUnselectAssignedCharacter_ServerInternal(const int32 RequestPlayerId, const FPalNetArchive& Archive);
     

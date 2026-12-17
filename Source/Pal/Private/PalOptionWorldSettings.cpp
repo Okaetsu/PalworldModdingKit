@@ -76,7 +76,7 @@ FPalOptionWorldSettings::FPalOptionWorldSettings() {
     this->RESTAPIPort = 8212;
     this->bShowPlayerList = false;
     this->ChatPostLimitPerMinute = 30;
-    this->CrossplayPlatforms.AddDefaulted(4);
+    this->CrossplayPlatforms.AddDefaulted(5);
     this->bIsUseBackupSaveData = true;
     this->LogFormatType = EPalLogFormatType::Text;
     this->bIsShowJoinLeftMessage = true;
@@ -116,6 +116,7 @@ FPalOptionWorldSettings::FPalOptionWorldSettings() {
     this->bEnableBuildingPlayerUIdDisplay = false;
     this->BuildingNameDisplayCacheTTLSeconds = 60;
     this->bAllowEnemyCampSpawnNearBaseCamp = false;
+    this->MaxProductionReservationNum = 9999;
     this->bIsForceEnableRandomizerPalLevelRandom_ForUI = false;
 }
 

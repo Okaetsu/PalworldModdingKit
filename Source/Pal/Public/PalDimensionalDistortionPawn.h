@@ -7,6 +7,7 @@
 
 class APalDimensionalDistortionSpawner;
 class APalPlayerCharacter;
+class UAkAudioEvent;
 class UCapsuleComponent;
 class UPalDimensionalDistortionMovementComponent;
 
@@ -35,6 +36,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float TeleportCooldown;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UAkAudioEvent* TeleportStartSE;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     TWeakObjectPtr<APalDimensionalDistortionSpawner> OwnerSpawner;

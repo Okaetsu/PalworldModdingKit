@@ -28,13 +28,15 @@ class UPalPassiveSkillComponent;
 class UPalResidentSkillModuleBase;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class UPalPartnerSkillParameterComponent : public UActorComponent {
+class PAL_API UPalPartnerSkillParameterComponent : public UActorComponent {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnToggleExecute, bool, IsExecuting);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStop);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStart);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnSearchEffect);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPartnerSkillActionChanged, bool, isOriginalAction);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPartnerInactivated);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOverheat);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnEffectTimeChanged, FFixedPoint, EffectTime, FFixedPoint, effectTimeMax);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnCoolDownTimeChanged, FFixedPoint, CoolDownTime, FFixedPoint, coolDownTimeMax);
@@ -71,6 +73,12 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeDisableGlider OnChangeDisableGlider;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPartnerSkillActionChanged OnPartnerSkillActionChanged;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPartnerInactivated OnPartnerInactivated;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -177,6 +185,9 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
     UFUNCTION(BlueprintCallable)
+    void UnbindSubCoopSetupUp();
+    
+    UFUNCTION(BlueprintCallable)
     void Stop();
     
     UFUNCTION(BlueprintCallable)
@@ -246,6 +257,11 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnComplated();
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnChangeSubCoop(bool IsSubCoop);
+    
+public:
     UFUNCTION(BlueprintCallable)
     void OnActivatedAsWorker();
     
@@ -265,6 +281,9 @@ public:
     bool IsToggleKey() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsTimeLimitedSkill() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsRunning() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -281,6 +300,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsOverheat() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFunnelPartnerSkill() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsExistRidingActiveSkilNotWeapon() const;
@@ -359,11 +381,17 @@ public:
     UFUNCTION(BlueprintCallable)
     UPalCoopSkillModuleBase* CreateSkillModule(TSubclassOf<UPalCoopSkillModuleBase> SkillModuleClass);
     
+    UFUNCTION(BlueprintCallable)
+    void CheckBindSubCoopSetupUp();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanOpenTreasure(EPalMapObjectTreasureGradeType TreasureGrade) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanExecCoopSkill();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanExecAdvanceAbort() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanExec() const;

@@ -51,6 +51,7 @@ FPalIndividualCharacterSaveParameter::FPalIndividualCharacterSaveParameter() {
     this->bDisableSaleInPalLost = true;
     this->bIsExcludedFromTeamMission = false;
     this->PartnerSkillCoolDownTimeMax = 0.00f;
+    this->bIsPartnerSkillSealed = false;
     this->ExpTableMigrationVersion = 0;
 }
 

@@ -127,7 +127,7 @@ UPalGameInstance::UPalGameInstance() {
     this->ShopManagerSubsystemClass = UPalShopManager::StaticClass();
     this->ObjectPoolClass = NULL;
     this->FishingSystemClass = NULL;
-    this->revisionNum = 102999;
+    this->revisionNum = 106683;
     this->bUseAsyncMovement = true;
     this->MemoryWarningThresholdMB = 0;
     this->bShowEarlyAccessDialogOnGDK = false;

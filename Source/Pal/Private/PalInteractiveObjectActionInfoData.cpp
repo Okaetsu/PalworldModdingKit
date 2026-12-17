@@ -9,5 +9,6 @@ FPalInteractiveObjectActionInfoData::FPalInteractiveObjectActionInfoData() {
     this->bLockRiding = false;
     this->isInputComsume = true;
     this->bCanToggle = true;
+    this->bTriggerOnPress = false;
 }
 

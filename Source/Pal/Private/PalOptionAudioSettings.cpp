@@ -9,9 +9,9 @@ FPalOptionAudioSettings::FPalOptionAudioSettings() {
     this->NPCVoice = 1.00f;
     this->Ambient = 1.00f;
     this->UI = 1.00f;
+    this->CraneGame = 1.00f;
     this->bEnableRarePalEffectSound = true;
     this->bEnablePalEffectSound = true;
-    this->bEnableCraneGameSound = true;
     this->bEnableBaseCampPalWorkingSound = true;
 }
 

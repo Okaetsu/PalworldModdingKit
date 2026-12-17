@@ -9,6 +9,7 @@ UPalWorldSecurityPoliceSpawner::UPalWorldSecurityPoliceSpawner() {
     this->SpawnHeightOffset = 300.00f;
     this->RespawnCheckDistance = 8000.00f;
     this->RespawnCheckTime = 5.00f;
+    this->RespawnCooldownTime = 15.00f;
     this->RespawnRadius = 1000.00f;
     this->SpawnSearchStepRadius = 1000.00f;
     this->RespawnSearchStepRadius = 1000.00f;
@@ -71,6 +72,10 @@ void UPalWorldSecurityPoliceSpawner::OnInitializedNPC_Implementation(APalAIContr
 void UPalWorldSecurityPoliceSpawner::OnInitializedCharacter(APalCharacter* Character) {
 }
 
+
+bool UPalWorldSecurityPoliceSpawner::IsSpawnedPolice(UPalIndividualCharacterHandle* PoliceHandle) const {
+    return false;
+}
 
 bool UPalWorldSecurityPoliceSpawner::IsRespawn() const {
     return false;

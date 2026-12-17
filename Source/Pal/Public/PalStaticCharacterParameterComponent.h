@@ -23,11 +23,13 @@
 #include "EPalWazaID.h"
 #include "FootStampInfo.h"
 #include "PalDataTableRowName_MapObjectData.h"
+#include "PalHeadFxOffsets.h"
 #include "PalRandomRestInfo.h"
 #include "PalStaticCharacterInfo_ElectricAction.h"
 #include "PalStaticCharacterInfo_Lean.h"
 #include "PalStaticCharacterInfo_SleepOnSide.h"
 #include "PalStaticCharacterInfo_SpawnItem.h"
+#include "PalStaticCharacterInfo_SwimTrail.h"
 #include "PalStaticCharacterInfo_WaterEffect.h"
 #include "ShooterSpringCameraParameter.h"
 #include "Templates/SubclassOf.h"
@@ -118,6 +120,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalWazaID OverrideCommonWazaID;
     
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalWazaID OtomoCommonWazaID;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsMimicablePal;
     
@@ -158,10 +163,16 @@ public:
     FName HeadBoneName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalHeadFxOffsets HeadFxOffsets;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName PhysicsBodyRootName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName ToolAttachBoneName;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName LaserAimSocketName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector2D HPGaugeUIOffset;
@@ -308,6 +319,9 @@ public:
     TMap<EPalWaterEffectType, FPalStaticCharacterInfo_WaterEffect> WaterEffectMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalStaticCharacterInfo_SwimTrail SwimTrail;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalFacialEyeType InWaterFacialEyeType;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -427,6 +441,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UAnimMontage* FindMontange(const EPalActionType ActionType, bool& bExist) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UAnimMontage* FindDisabledElectricActionMontage() const;
     
 };
 

@@ -24,6 +24,15 @@ void UPalNetworkItemComponent::RequestDispose_ToServer_Implementation(const FGui
 void UPalNetworkItemComponent::RequestConsumeSphereAndRecover_ToServer_Implementation(const FName& SphereItemId, int32 ConsumeNum) {
 }
 
+void UPalNetworkItemComponent::RequestClearIndividualItemFilters_ToServer_Implementation(const FPalContainerId& ContainerId) {
+}
+
+void UPalNetworkItemComponent::RequestChangeIndividualItemFilter_ToServer_Implementation(const FPalContainerId& ContainerId, const FName StaticItemId, const bool bIsOn) {
+}
+
+void UPalNetworkItemComponent::RequestChangeFilterActivation_ToServer_Implementation(const FPalContainerId& ContainerId, const EPalItemContainerFilterMode ActiveMode) {
+}
+
 void UPalNetworkItemComponent::RequestChangeFilter_ToServer_Implementation(const FPalContainerId& ContainerId, const FName FilterName, const bool bIsOn) {
 }
 
@@ -45,7 +54,7 @@ void UPalNetworkItemComponent::NotifyCommonItemRewardUIData_Delayed_ToClient_Imp
 void UPalNetworkItemComponent::NotifyChestQuickStackResult_ToClient_Implementation(const TArray<FPalStaticItemIdAndNum>& StackItems) {
 }
 
-void UPalNetworkItemComponent::NotifyChestQuickStackFailed_ToClient_Implementation() {
+void UPalNetworkItemComponent::NotifyChestQuickStackFailed_ToClient_Implementation(EPalItemOperationResult Result) {
 }
 
 

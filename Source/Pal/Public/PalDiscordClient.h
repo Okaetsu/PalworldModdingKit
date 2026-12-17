@@ -82,6 +82,9 @@ public:
     void Unblock(const UDiscordRelationshipHandle* Friend);
     
     UFUNCTION(BlueprintCallable)
+    void StopSocialConnection();
+    
+    UFUNCTION(BlueprintCallable)
     bool SetVoiceChatInputDevice(const FString& DeviceID);
     
     UFUNCTION(BlueprintCallable)
@@ -121,6 +124,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsBlock(const UDiscordRelationshipHandle* Friend) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsAccountLinkStateKnown() const;
     
     UFUNCTION(BlueprintCallable)
     void Invite(const UDiscordRelationshipHandle* Friend);

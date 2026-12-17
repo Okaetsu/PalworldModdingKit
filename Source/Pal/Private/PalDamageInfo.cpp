@@ -46,5 +46,8 @@ FPalDamageInfo::FPalDamageInfo() {
     this->bCannotKill = false;
     this->bIsLastBullet = false;
     this->bIsPartnerSkillAttackBullet = false;
+    this->bIsPassiveSkillAttack = false;
+    this->WeakPointHitDamageUpRate = 1.00f;
+    this->WeaponAttackDamageRate = 1.00f;
 }
 

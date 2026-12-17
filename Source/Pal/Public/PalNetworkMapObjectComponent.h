@@ -15,12 +15,16 @@
 
 class APalMapObjectSpawnerBase;
 class UPalMapObjectPickableItemModelBase;
+class UPalWordFilterWaiter;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class UPalNetworkMapObjectComponent : public UActorComponent {
     GENERATED_BODY()
 public:
 private:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<UPalWordFilterWaiter*, FGuid> CustomNameWordFilterWaiterMap;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FGuid, FPalNetworkMapObjectSpawnRequestParameter> MapObjectSpawnRequestParameterMap;
     
@@ -28,6 +32,12 @@ public:
     UPalNetworkMapObjectComponent(const FObjectInitializer& ObjectInitializer);
 
 private:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestRepairStart_ToServer(const FGuid& InstanceId);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestRepairEnd_ToServer(const FGuid& InstanceId);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestRepair_ToServer(const FGuid& InstanceId);
     
@@ -95,6 +105,9 @@ public:
     void RequestConcreteModel_bool(const FGuid& ConcreteModelInstanceId, const FName FunctionName, bool Value);
     
     UFUNCTION(BlueprintCallable)
+    void RequestChangeCustomNameWithWordFilterByLocalPlayer(const FGuid& InstanceId, const FString& NewCustomName);
+    
+    UFUNCTION(BlueprintCallable)
     void RequestChangeCustomNameByLocalPlayer(const FGuid& InstanceId, const FString& NewCustomName);
     
 private:
@@ -115,6 +128,9 @@ private:
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReceiveDismantleObjectResult_ToClient(const EPalMapObjectOperationResult Result, const FGuid& InstanceId);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnCustomNameWordFiltered(UPalWordFilterWaiter* Waiter, const FString& FilteredString);
     
 public:
     UFUNCTION(BlueprintCallable, Client, Reliable)

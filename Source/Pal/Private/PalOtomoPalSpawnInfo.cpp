@@ -1,6 +1,6 @@
-#include "PalDebugOtomoPalInfo.h"
+#include "PalOtomoPalSpawnInfo.h"
 
-FPalDebugOtomoPalInfo::FPalDebugOtomoPalInfo() {
+FPalOtomoPalSpawnInfo::FPalOtomoPalSpawnInfo() {
     this->Level = 1;
     this->Rank = 1;
     this->TalentLevel = -1;

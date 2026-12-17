@@ -121,6 +121,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnDeadWorkerInServer(const FPalDeadInfo Info);
     
+    UFUNCTION(BlueprintCallable)
+    void OnCompleteInitializeParameterSpecialWorkerInServer(APalCharacter* InCharacter);
+    
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool HasWorkerWithSuitabilityRank(const EPalWorkSuitability WorkSuitability, const int32 RequireRank) const;

@@ -7,6 +7,7 @@ APalHUDInGame::APalHUDInGame(const FObjectInitializer& ObjectInitializer) : Supe
     this->HUDLayoutClass = UPalUIHUDLayoutBase::StaticClass();
     this->PlayerInputGuardClass = NULL;
     this->HUDLayout = NULL;
+    this->CutsceneOverlayWidget = NULL;
     this->LiftSlotModel = NULL;
     this->HoverWidget = NULL;
     this->SoundPlayer = NULL;
@@ -31,6 +32,10 @@ void APalHUDInGame::RemoveHUD(const FGuid& ID) {
 }
 
 FGuid APalHUDInGame::PushWidgetStackableUI(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter) {
+    return FGuid{};
+}
+
+FGuid APalHUDInGame::PushCutsceneOverlayUI(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter) {
     return FGuid{};
 }
 
@@ -72,6 +77,9 @@ void APalHUDInGame::CloseOverlayUI(const FGuid& ID) {
 }
 
 void APalHUDInGame::CloseHUDWidget(UPalUserWidget* Widget) {
+}
+
+void APalHUDInGame::CloseCutsceneOverlayUI() {
 }
 
 

@@ -10,6 +10,7 @@ APalCutsceneActor::APalCutsceneActor(const FObjectInitializer& ObjectInitializer
     this->bSuppressGameplayBGMOnFinish = false;
     this->bFadeOutAndHoldOnFinish = false;
     this->FinishFadeOutTime = 1.00f;
+    this->FinishFadeOutLeadTime = 0.00f;
     this->bRestoreSkyCreatorOnFinish = false;
     this->bHoldMuteOnFinish = false;
     this->CustomUIClass = NULL;

@@ -10,13 +10,14 @@
 #include "PalPlayerDataCharacterMakeInfo.h"
 #include "PalSkeletalMeshComponent.generated.h"
 
+class UAnimInstance;
 class UMaterialInstance;
 class UMaterialInstanceDynamic;
 class UPalSkeletalMeshComponent;
 class USkeletalMesh;
 
 UCLASS(Blueprintable, EditInlineNew, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class UPalSkeletalMeshComponent : public USkeletalMeshComponent {
+class PAL_API UPalSkeletalMeshComponent : public USkeletalMeshComponent {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAppliedMakeInfoDelegate, const UPalSkeletalMeshComponent*, SkeletalMeshComponent);
@@ -48,6 +49,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bEnableCCDForRagdoll;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseFixedSkelBoundsOverride;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FBoxSphereBounds FixedSkelBoundsOverride;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FVector DefaultLocation;
     
@@ -68,6 +75,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     float EvaluationRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float RenderedUpdateRateCap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float RenderedEvaluationRateCap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     float CurrentUpdateInterval;
@@ -119,6 +132,18 @@ private:
     TSoftObjectPtr<UMaterialInstance> LoadingEyeMaterialSoftPtr;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TSoftClassPtr<UAnimInstance> LoadingABPSoftPtr;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<USkeletalMesh> AppliedMeshSoftPtr;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bShownFullBodyEquipment;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bPendingFullBodyHide;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FName ItemName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -161,6 +186,9 @@ public:
     void SetRuntimeAnimRateScale(FName flagName, float RateScale);
     
     UFUNCTION(BlueprintCallable)
+    void SetRenderedRateCap(float InUpdateRateCap, float InEvaluationRateCap);
+    
+    UFUNCTION(BlueprintCallable)
     void SetLoop(const bool bLoop);
     
     UFUNCTION(BlueprintCallable)
@@ -189,6 +217,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsDisableTilt() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsApplyingMakeInfo() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetUpdateRate() const;

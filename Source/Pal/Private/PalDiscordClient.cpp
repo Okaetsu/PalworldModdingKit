@@ -20,6 +20,9 @@ void UPalDiscordClient::UnlinkAccount() {
 void UPalDiscordClient::Unblock(const UDiscordRelationshipHandle* Friend) {
 }
 
+void UPalDiscordClient::StopSocialConnection() {
+}
+
 bool UPalDiscordClient::SetVoiceChatInputDevice(const FString& DeviceID) {
     return false;
 }
@@ -60,6 +63,10 @@ bool UPalDiscordClient::IsLinkedAccount() const {
 }
 
 bool UPalDiscordClient::IsBlock(const UDiscordRelationshipHandle* Friend) const {
+    return false;
+}
+
+bool UPalDiscordClient::IsAccountLinkStateKnown() const {
     return false;
 }
 

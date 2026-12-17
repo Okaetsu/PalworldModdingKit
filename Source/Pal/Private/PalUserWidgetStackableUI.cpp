@@ -4,6 +4,7 @@ UPalUserWidgetStackableUI::UPalUserWidgetStackableUI() {
     this->OpenAkEvent = NULL;
     this->CloseAkEvent = NULL;
     this->bIgnoreOnPreGarbageCollect = false;
+    this->bAllowMultipleInstances = false;
 }
 
 void UPalUserWidgetStackableUI::OnPreClose_Implementation() {

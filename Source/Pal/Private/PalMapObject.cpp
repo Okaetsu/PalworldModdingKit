@@ -7,12 +7,14 @@ APalMapObject::APalMapObject(const FObjectInitializer& ObjectInitializer) : Supe
     this->bReplicates = true;
     const FProperty* p_RemoteRole = GetClass()->FindPropertyByName("RemoteRole");
     (*p_RemoteRole->ContainerPtrToValuePtr<TEnumAsByte<ENetRole>>(this)) = ROLE_SimulatedProxy;
+    this->VeryNearReplicationDistance = 0.00f;
     this->ConcreteModelClass = NULL;
     this->DamageReaction = CreateDefaultSubobject<UPalMapObjectDamageReactionComponent>(TEXT("DamageReaction"));
     this->VisualEffect = CreateDefaultSubobject<UPalMapObjectVisualEffectComponent>(TEXT("VisualEffect"));
     this->bSpawnableIfOverlapped = false;
     this->bNotSpawnableIfOverlapMapObject = false;
     this->bLevelSpawnObject = false;
+    this->bUseStaticMobilityAfterInitialize = false;
     this->bSpawnSlipAboveIfAnyOverlap = false;
     this->bShakeOnDamaged = false;
     this->DestroyFXType = EPalMapObjectDestroyFXType::Normal;
@@ -22,6 +24,7 @@ APalMapObject::APalMapObject(const FObjectInitializer& ObjectInitializer) : Supe
     this->bAutoDestroyByOverlapSpawning = false;
     this->bInDoorObject = false;
     this->bBaseObject = false;
+    this->LocalInteractTargetedCount = 0;
     this->DamagableType = EPalMapObjectDamagableType::OtherGroup;
     this->MapObjectModel = NULL;
     this->bUnmanagedInLocal = false;
@@ -58,6 +61,9 @@ void APalMapObject::OnDisposeModel_ServerInternal(UPalMapObjectModel* DisposeMod
 }
 
 void APalMapObject::OnDamaged(UPalMapObjectModel* TargetModel, const FPalDamageInfo& DamageInfo) {
+}
+
+void APalMapObject::OnCustomNameChangedByModel(UPalMapObjectModel* Model) {
 }
 
 void APalMapObject::OnCloseParameter(UPalHUDDispatchParameterBase* Parameter) {
@@ -102,6 +108,9 @@ void APalMapObject::BroadcastShouldNotPlayBuildCancelDestroyFX_Implementation() 
 }
 
 void APalMapObject::BroadcastPlayRespawnFX_Implementation() {
+}
+
+void APalMapObject::BroadcastPlayMapObjectSE_Implementation(EPalMapObjectSEKey SEKey) {
 }
 
 void APalMapObject::BroadcastDestroyPoolableObjectWithDestroyFX_Implementation() {

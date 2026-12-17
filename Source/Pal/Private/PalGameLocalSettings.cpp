@@ -10,6 +10,8 @@ UPalGameLocalSettings::UPalGameLocalSettings() {
     this->DLSSFrameGenerationMode = EPalDLSSGMode::Auto;
     this->DLSSGeneratedFrames = 1;
     this->ReflexMode = EPalReflexMode::On;
+    this->FSRMode = EPalOptionUpscalingLevel::Off;
+    this->FSRFrameGenerationMode = EPalFSRFrameGenerationMode::Off;
     this->GraphicsCommonQuality = 2;
     this->SelectedWindowMode = 1;
     this->bAppliedSteamDeckSettings = false;
@@ -18,7 +20,7 @@ UPalGameLocalSettings::UPalGameLocalSettings() {
     this->bNotifyGuildMemberLogin = false;
     this->bNotifyGuildMemberLogout = false;
     this->bHideJoinByIPInput = false;
-    this->bHasShownFirstLaunchUI = true;
+    this->LastShownFirstLaunchUIVersion = TEXT("1.1.0.106683");
 }
 
 void UPalGameLocalSettings::SetHideJoinByIPInput(bool bHide) {

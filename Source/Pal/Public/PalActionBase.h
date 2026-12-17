@@ -49,6 +49,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsEnableAutoBlink;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseWazaTargetSocket;
+    
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsReflectForClient;
@@ -60,6 +63,12 @@ private:
 public:
     UPalActionBase();
 
+    UFUNCTION(BlueprintCallable)
+    void TurnToDirectionUntilMoved(FVector GoalDirection, float LerpSpeed, float DeltaTime);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool TryGetActionVariantVolumeCenter(FVector& OutCenter) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void TickAction(float DeltaTime);
     
@@ -176,6 +185,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void AnimEventOther();
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+    void AnimEventComboCancelCheck();
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void AnimEventAttack();

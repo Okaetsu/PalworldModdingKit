@@ -98,6 +98,11 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnCompleteCharacter(APalCharacter* InCharacter);
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnChangeActiveCharacter(bool bInIsActive);
+    
+public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsReservedActionClass(TSubclassOf<UPalActionBase> actionClass) const;
     
@@ -117,6 +122,9 @@ public:
     TSubclassOf<AActor> GetActionTool(EPalActionType ActionType, TSubclassOf<AActor> InDefaultClass) const;
     
 private:
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void EndActionByServer_ToALL(FGuid ActionID);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void CancelQueuedWazaActions_ToServer();
     
@@ -138,6 +146,14 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void CancelActionByType(EPalActionType Type);
+    
+private:
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void CancelActionAfterBegin_ToALL(FGuid ActionID);
+    
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void CancelActionAfterBegin(UPalActionBase* action);
     
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server)

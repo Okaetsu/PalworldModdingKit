@@ -24,6 +24,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid RequestPlayerUId;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UNiagaraSystem* PendingRareEffect;
+    
 public:
     APalFishShadow(const FObjectInitializer& ObjectInitializer);
 

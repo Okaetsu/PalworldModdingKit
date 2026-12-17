@@ -67,6 +67,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FFlagContainer UseUpperBodyOnlyWhileRidingFlag;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TSet<FName> PendingReleaseUpperBodyOnlyFlagNames;
+    
 public:
     UPalAnimInstance();
 
@@ -99,6 +102,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void ReplaceCurrentReservedMontage(FReserveMontage Montage);
+    
+    UFUNCTION(BlueprintCallable)
+    void ReleaseUseUpperBodyOnlyWhileRidingFlagAfterBlendOut(FName flagName);
     
 private:
     UFUNCTION()

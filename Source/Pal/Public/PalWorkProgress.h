@@ -23,7 +23,7 @@ public:
     FNotifyWorkProgressDelegate OnChangedInProgressDelegate;
     
 protected:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_RequiredWorkAmount, meta=(AllowPrivateAccess=true))
     float RequiredWorkAmount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_CurrentWorkAmount, meta=(AllowPrivateAccess=true))
@@ -62,6 +62,9 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 protected:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_RequiredWorkAmount();
+    
     UFUNCTION(BlueprintCallable)
     void OnRep_ReplicatedWorkAmountBySec();
     

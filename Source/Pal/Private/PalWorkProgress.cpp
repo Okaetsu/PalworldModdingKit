@@ -14,6 +14,9 @@ UPalWorkProgress::UPalWorkProgress() {
     this->ReplicatedWorkAmountBySec = -1.00f;
 }
 
+void UPalWorkProgress::OnRep_RequiredWorkAmount() {
+}
+
 void UPalWorkProgress::OnRep_ReplicatedWorkAmountBySec() {
 }
 

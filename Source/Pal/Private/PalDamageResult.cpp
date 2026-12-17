@@ -15,5 +15,6 @@ FPalDamageResult::FPalDamageResult() {
     this->BodyPartsType = EPalBodyPartsType::Normal;
     this->bCannotKill = false;
     this->BasePower = 0;
+    this->bIsPassiveSkillAttack = false;
 }
 

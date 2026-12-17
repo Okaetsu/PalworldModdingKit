@@ -20,6 +20,7 @@ class UPalMapObjectEnergyModule;
 class UPalMapObjectGuildSecurityModule;
 class UPalMapObjectItemContainerModule;
 class UPalMapObjectPasswordLockModule;
+class UPalMapObjectProductionSupplySourceModule;
 class UPalMapObjectSwitchModule;
 class UPalMapObjectWorkeeModule;
 
@@ -95,6 +96,9 @@ public:
     UPalMapObjectSwitchModule* GetSwitchModule() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPalMapObjectProductionSupplySourceModule* GetProductionSupplySourceModule() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalMapObjectPasswordLockModule* GetPasswordLockModule() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -132,6 +136,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     APalMapObject* GetActor() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanOpenChestSettingMenu() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanEditCustomNameInChestSetting() const;
     
     UFUNCTION(BlueprintCallable)
     void CallOrRegisterOnReadyModule(const EPalMapObjectConcreteModelModuleType ModuleType, FPalMapObjectModuleDelegate Delegate);

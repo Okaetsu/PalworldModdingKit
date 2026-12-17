@@ -18,10 +18,8 @@
 #include "PalOptionWorldSettings.h"
 #include "PalOptionWorldStaticSettings.h"
 #include "PalWorldSubsystem.h"
-#include "Templates/SubclassOf.h"
 #include "PalOptionSubsystem.generated.h"
 
-class APalPlayerCharacter;
 class UDataTable;
 class UObject;
 
@@ -130,9 +128,6 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPalOptionWorldSettinThresholds WorldSettingThreshold;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<APalPlayerCharacter> PalPlayerCharacterClass;
-    
 public:
     UPalOptionSubsystem();
 
@@ -195,6 +190,12 @@ private:
     void OnCompletedGetBanlist(const FString& ResponseBody, bool bResponseOK, int32 ResponseCode);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFSRSupported() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFSRFrameGenerationSupported() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCrossPlayAllowConnectPlatform() const;
     

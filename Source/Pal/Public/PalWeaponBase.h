@@ -20,6 +20,8 @@
 #include "PalPassiveSkillEffect.h"
 #include "PalSoundOptions.h"
 #include "PalSpecialAttackRateInfo.h"
+#include "PalWeaponDisplayBoneChainAlignment.h"
+#include "PalWeaponDisplayOffset.h"
 #include "Templates/SubclassOf.h"
 #include "PalWeaponBase.generated.h"
 
@@ -210,6 +212,30 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName AltFireActionName;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float JetpackGliderWeaponChangeShootBlockTime;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalWeaponDisplayOffset DisplayOffset;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSeparateDisplayOffsetByMount;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalWeaponDisplayOffset FloorDisplayOffset;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalWeaponDisplayOffset WallDisplayOffset;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FName> DisplayExcludedComponentNames;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalWeaponDisplayBoneChainAlignment> DisplayBoneChainAlignments;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseItemVisualForDisplay;
+    
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UMaterialInstanceDynamic* ShootBlurMaterialDynamic;
@@ -270,6 +296,9 @@ private:
 public:
     APalWeaponBase(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable)
+    void UpdateWeaponActorTickEnabled();
+    
     UFUNCTION(BlueprintCallable)
     void UnbindGetWeaponDamageDelegate();
     
@@ -393,6 +422,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsWeaponOwnerLocallyControlled() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
+    bool IsWeaponActorTickRequiredWhileUnequipped() const;
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
     bool IsUseLeftHandAttach() const;

@@ -27,6 +27,7 @@ class APalCapturedCage;
 class APalCharacter;
 class APalDimensionalDistortionPawn;
 class APalLevelObjectObtainable;
+class APalLevelObjectUnlockableFastTravelPoint;
 class APalLevelObjectWarpPointToLocation;
 class APalPlayerCharacter;
 class APalTreasureMapInteractivePoint;
@@ -44,6 +45,9 @@ class UPalNetworkPlayerComponent : public UActorComponent {
 public:
     UPalNetworkPlayerComponent(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void ShowUnlockUltraModeUI_ToClient(EPalBossType DefeatedBossType, const TArray<FName>& TextIDs);
+    
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ShowUnlockHardModeUI_ToClient();
     
@@ -170,6 +174,11 @@ private:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReceiveRequestSendMessageToCurrentStageResult_ToRequestClient(const EPalStageRequestResult Result);
     
+public:
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void ReceiveRejectedUnlockFastTravelPoint_ToClient(APalLevelObjectUnlockableFastTravelPoint* TargetPoint);
+    
+private:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReceiveExitStageRequestResult_ToRequestClient(const EPalStageRequestResult Result);
     
@@ -177,6 +186,12 @@ private:
     void ReceiveEnterStageRequestResult_ToRequestClient(const FPalStageInstanceId& StageInstanceId, const EPalStageRequestResult Result);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void OnFinishCutsceneForUnlockUltraModeUI(bool bIsSkipped);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnClosedStackableUIForUnlockUltraModeUI(const FGuid& closedWidgetID);
+    
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyWildlifeSanctuaryAntiAirWarning_ToClient(bool bIsShow, const FGuid& PreserveID);
     
@@ -230,6 +245,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void LoadoutSelectorEquipItem(UPalLoadoutSelectorComponent* LoadoutSelector, EPalPlayerInventoryType inventoryType, int32 Index);
+    
+    UFUNCTION(BlueprintCallable)
+    void FlushPendingUnlockUltraModeUI();
     
     UFUNCTION(BlueprintCallable)
     void FlushPendingExpeditionBonusExpReward(bool bIsSkipped);

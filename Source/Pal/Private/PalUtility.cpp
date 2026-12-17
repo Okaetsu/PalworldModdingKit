@@ -265,6 +265,9 @@ void UPalUtility::ProcessDamageAndPlayEffectsByDamageInfo(AActor* Attacker, AAct
 void UPalUtility::ProcessDamageAndPlayEffects(AActor* Attacker, AActor* Defender, const FPalMakeDamageInfo& NewMakeDamageInfo) {
 }
 
+void UPalUtility::PrepareNiagaraSystem(UNiagaraComponent* NiagaraComponent) {
+}
+
 bool UPalUtility::PointOvelapLimitVolume(const UObject* WorldContextObject, EPalLimitVolumeFlag LimitVolumeFlag, FVector Location) {
     return false;
 }
@@ -278,7 +281,7 @@ void UPalUtility::PlayMontageByMinLength(ACharacter* Character, UAnimMontage* Mo
 void UPalUtility::PlayMontageByFixLength(ACharacter* Character, UAnimMontage* Montange, float FixLength) {
 }
 
-bool UPalUtility::PlayActionByWazaID(AActor* actionActor, AActor* TargetActor, EPalWazaID WazaID) {
+bool UPalUtility::PlayActionByWazaID(AActor* actionActor, AActor* TargetActor, EPalWazaID WazaID, bool bServerOnly) {
     return false;
 }
 
@@ -329,6 +332,14 @@ bool UPalUtility::LotteryInt(const int32 ProbabilityPercentage) {
 }
 
 bool UPalUtility::LotteryFloat(const float ProbabilityPercentage) {
+    return false;
+}
+
+bool UPalUtility::LotteryByIndividualIdFromActor(const AActor* Actor, const int32 OneInN, const FName Salt) {
+    return false;
+}
+
+bool UPalUtility::LotteryByIndividualId(const FPalInstanceID& IndividualId, const int32 OneInN, const FName Salt) {
     return false;
 }
 
@@ -418,6 +429,10 @@ bool UPalUtility::IsSteamDeck(const UObject* WorldContextObject) {
     return false;
 }
 
+bool UPalUtility::IsStandingOnActor(const AActor* StandingActor, const AActor* BaseActor) {
+    return false;
+}
+
 bool UPalUtility::IsSneakAttackSuccessByLocation(const FVector& HitLocation, const AActor* Defender) {
     return false;
 }
@@ -431,6 +446,10 @@ bool UPalUtility::IsServerPlayerUID(const UObject* WorldContextObject, FGuid Pla
 }
 
 bool UPalUtility::IsServer(const UObject* WorldContextObject) {
+    return false;
+}
+
+bool UPalUtility::IsRideableCharacterID(const UObject* WorldContextObject, FName CharacterID) {
     return false;
 }
 
@@ -614,6 +633,10 @@ bool UPalUtility::IsFullBodyEquipment(const UObject* WorldContextObject, const F
     return false;
 }
 
+bool UPalUtility::IsFSRUpscalingSupported(const UObject* WorldContextObject) {
+    return false;
+}
+
 bool UPalUtility::IsFriend(const AActor* ActorA, const AActor* ActorB) {
     return false;
 }
@@ -666,6 +689,10 @@ bool UPalUtility::IsElementStrong(EPalElementType AttackType, EPalElementType de
     return false;
 }
 
+bool UPalUtility::IsEGS(const UObject* WorldContextObject) {
+    return false;
+}
+
 bool UPalUtility::IsEditorPreviewActor(AActor* Actor) {
     return false;
 }
@@ -675,6 +702,10 @@ bool UPalUtility::IsEditorBuild() {
 }
 
 bool UPalUtility::IsDyingPlayer(const APalPlayerCharacter* PlayerCharacter) {
+    return false;
+}
+
+bool UPalUtility::IsDLSSUpscalingSupported(const UObject* WorldContextObject) {
     return false;
 }
 
@@ -841,7 +872,7 @@ bool UPalUtility::InConeShapAndDitance(FVector SelfLocation, FRotator SelfRotato
     return false;
 }
 
-void UPalUtility::HeadBillboardEffectSetTransform(APalCharacter* Character, USceneComponent* Effect, const FVector AddOffset) {
+void UPalUtility::HeadBillboardEffectSetTransform(APalCharacter* Character, USceneComponent* Effect, const FVector AddOffset, EPalHeadFxPlacement Placement) {
 }
 
 bool UPalUtility::HasSavedServerPassword(const UObject* WorldContextObject, const FString& ServerGUID) {
@@ -1142,7 +1173,7 @@ float UPalUtility::GetPlayerEquipmentPassiveSkillValue(const APalPlayerCharacter
     return 0.0f;
 }
 
-void UPalUtility::GetPlayerEquipmentPassiveList(const UObject* WorldContextObject, FGuid PlayerUId, TArray<FName>& outPassiveList) {
+void UPalUtility::GetPlayerEquipmentPassiveList(const UObject* WorldContextObject, FGuid PlayerUId, TArray<FName>& outPassiveList, bool bIncludeFieldBossReward) {
 }
 
 int32 UPalUtility::GetPlayerEquipmentHP(const UObject* WorldContextObject, FGuid PlayerUId) {
@@ -1291,6 +1322,14 @@ TArray<int32> UPalUtility::GetOverlapFoliageIndexByComponent(UPrimitiveComponent
 }
 
 float UPalUtility::GetOutPacketLoss(const UObject* WorldContextObject) {
+    return 0.0f;
+}
+
+float UPalUtility::GetOtomoWarpFarDistance(AActor* Otomo) {
+    return 0.0f;
+}
+
+float UPalUtility::GetOtomoReturnFarDistance(AActor* Otomo) {
     return 0.0f;
 }
 
@@ -1580,6 +1619,10 @@ void UPalUtility::GetHumanNPCs(const UObject* WorldContextObject, TArray<APalCha
 
 UPalHUDService* UPalUtility::GetHUDService(const UObject* WorldContextObject) {
     return NULL;
+}
+
+bool UPalUtility::GetHeadSleepFxAttachment(APalCharacter* Character, const FVector DefaultRelativeLocation, FName& OutAttachName, FVector& OutRelativeLocation) {
+    return false;
 }
 
 FName UPalUtility::GetHairAttachAccessorySocketName(const UObject* WorldContextObject, const FName& HairEquipmentName, const FName& BodyTypeName) {
@@ -2008,6 +2051,10 @@ AActor* UPalUtility::FindHomingTarget_ForPlayer(APalPlayerCharacter* Player, flo
 
 AActor* UPalUtility::FindClosestActorToReticle(APalPlayerCharacter* Player, const TArray<AActor*>& Actors) {
     return NULL;
+}
+
+FString UPalUtility::EpicLocaleToCultureName(const UObject* WorldContextObject, const FString& EpicLocale) {
+    return TEXT("");
 }
 
 FText UPalUtility::EnumToLocalizedText(const UObject* WorldContextObject, const FString& EnumStr, const EPalLocalizeTextCategory TextCategory, const FString& TextIdPrefix) {

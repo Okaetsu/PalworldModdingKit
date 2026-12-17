@@ -67,6 +67,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsSelectedInitMapPoint;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bHasUnfinishedOpening;
+    
     UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     uint64 PsnAccountId;
     

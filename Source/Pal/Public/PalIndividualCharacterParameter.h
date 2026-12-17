@@ -6,6 +6,7 @@
 #include "EPalBaseCampWorkerEventType.h"
 #include "EPalBaseCampWorkerSickType.h"
 #include "EPalCharacterNaturalUpdateType.h"
+#include "EPalDeadType.h"
 #include "EPalExpCalcType.h"
 #include "EPalFoodStatusEffectType.h"
 #include "EPalGenderType.h"
@@ -15,6 +16,7 @@
 #include "EPalPassiveSkillEffectType.h"
 #include "EPalSizeType.h"
 #include "EPalStatusHungerType.h"
+#include "EPalStatusID.h"
 #include "EPalStatusPhysicalHealthType.h"
 #include "EPalTribeID.h"
 #include "EPalWazaID.h"
@@ -39,6 +41,7 @@ class APalCharacter;
 class UPalIndividualCharacterHandle;
 class UPalIndividualCharacterParameter;
 class UPalItemContainer;
+class UPalStatusComponent;
 
 UCLASS(Blueprintable, EditInlineNew)
 class UPalIndividualCharacterParameter : public UObject {
@@ -76,9 +79,10 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FShieldDamageDelegate, int32, Damage, bool, IsShieldBroken);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRevivedParameterDelegate, UPalIndividualCharacterParameter*, IndividualParameter);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnRevivedDelegate, UPalIndividualCharacterParameter*, IndividualParameter);
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRawDamageHPDelegate, int32, RawDamage, int32, PrevHP);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnRawDamageHPDelegate, int32, RawDamage, int32, PrevHP, EPalDeadType, DeadType);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPassiveSkillUpdateDelegate, const TArray<FName>&, PassiveIds);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGenderUpdateDelegate, EPalGenderType, NewGender);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangedPartnerSkillSealedDelegate, bool, bIsSealed);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangedFavoriteIndexDelegate, const int32, NewIndex);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnChangedExcludedFromTeamMissionDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnChangedAssignedToExpeditionDelegate);
@@ -201,6 +205,9 @@ public:
     FOnChangedExcludedFromTeamMissionDelegate OnChangedExcludedFromTeamMissionDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnChangedPartnerSkillSealedDelegate OnChangedPartnerSkillSealedDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FUpdateIndividualIDDelegate OnUpdateIndividualIDDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -274,6 +281,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_SaveParameter, meta=(AllowPrivateAccess=true))
     FPalIndividualCharacterSaveParameter SaveParameter;
+    
+    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_TransientEquipWazaOverride, meta=(AllowPrivateAccess=true))
+    TArray<EPalWazaID> TransientEquipWazaOverride;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    bool bIsTransientWazaOverride;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FAddEquipWazaDelegate OnAddEquipWazaDelegate;
@@ -364,6 +377,9 @@ public:
     bool TryFindEatItem(const FPalContainerId& ContainerId, int32& SlotIndex);
     
     UFUNCTION(BlueprintCallable)
+    void TogglePartnerSkillSealed();
+    
+    UFUNCTION(BlueprintCallable)
     void StoreIndividualActorInfoToSaveParameter();
     
     UFUNCTION(BlueprintCallable)
@@ -377,6 +393,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetUncapturable(bool bInUncapturable);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetTransientEquipWazaOverride(const TArray<EPalWazaID>& WazaList);
     
     UFUNCTION(BlueprintCallable)
     void SetStatusPoint(FName StatusName, int32 Point);
@@ -407,6 +426,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetParts(UPalIndividualCharacterParameter* InParentParameter, bool InRedirectDamage);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetPartnerSkillSealed(bool bSealed);
     
     UFUNCTION(BlueprintCallable)
     void SetOverrideLevel(int32 OverrideLevel);
@@ -472,6 +494,9 @@ public:
     void PartyPalMealInventoryFood();
     
     UFUNCTION(BlueprintCallable)
+    void OnRep_TransientEquipWazaOverride();
+    
+    UFUNCTION(BlueprintCallable)
     void OnRep_SaveParameter();
     
     UFUNCTION(BlueprintCallable)
@@ -482,6 +507,10 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void OnRep_IndividualActor();
+    
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnRemoveSavedStatus(const UPalStatusComponent* StatusComponent, EPalStatusID StatusID);
     
 protected:
     UFUNCTION(BlueprintCallable)
@@ -531,6 +560,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsParts() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsPartnerSkillSealed() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsPartBroken() const;
@@ -604,13 +636,25 @@ public:
     bool HasWorkSuitability(const EPalWorkSuitability InWorkSuitability) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool HasTransientEquipWazaOverride() const;
+    
+    UFUNCTION(BlueprintPure)
     bool HasMasteredWaza(EPalWazaID WazaID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool HasGenusCategory(EPalGenusCategoryType Category);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool HasFunnelPartnerSkill();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool HasAnyWorkSuitability() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetWorkSuitabilityRankWithCharacterRank(const EPalWorkSuitability WorkSuitability) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TMap<EPalWorkSuitability, int32> GetWorkSuitabilityRanksWithCharacterRankUnClamped() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TMap<EPalWorkSuitability, int32> GetWorkSuitabilityRanksWithCharacterRank() const;
@@ -925,6 +969,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void DecreaseShieldHPByDamage(int32 Damage);
+    
+    UFUNCTION(BlueprintCallable)
+    void ClearTransientEquipWazaOverride();
     
     UFUNCTION(BlueprintCallable)
     void ClearEquipWaza();

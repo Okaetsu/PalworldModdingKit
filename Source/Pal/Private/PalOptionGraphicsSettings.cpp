@@ -27,6 +27,8 @@ FPalOptionGraphicsSettings::FPalOptionGraphicsSettings() {
     this->DLSSFrameGenerationMode = EPalDLSSGMode::Auto;
     this->DLSSGeneratedFrames = 1;
     this->ReflexMode = EPalReflexMode::On;
+    this->FSRMode = EPalOptionUpscalingLevel::Off;
+    this->FSRFrameGenerationMode = EPalFSRFrameGenerationMode::Off;
     this->MaxFPS = 60.00f;
     this->ScreenPercentage = 75;
     this->bArachnophobiaMode = false;

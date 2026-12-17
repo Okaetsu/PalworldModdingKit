@@ -34,16 +34,21 @@ UPalCharacterMovementComponent::UPalCharacterMovementComponent(const FObjectInit
     this->OverrideFlySpeed = -1.00f;
     this->OverrideFlySprintSpeed = -1.00f;
     this->FlyingRideDescentSpeedMultiplier = 2.00f;
+    this->FlightRestrictionRiseScale = 1.00f;
+    this->FlightRestrictionDescentScale = 0.00f;
     this->SearchAgentRadiusFactor = 1.00f;
     this->NavWalkingRayContinuityCheckMinMoveDistanceAgentRadiusRate = 1.00f;
     this->NavWalkingRayContinuityResidualCheckDuration = 0.50f;
     this->SwimMaxAcceleration = 2048.00f;
     this->RampMovementMaxMultiplier = 5.00f;
     this->bProtectNavWalkingFromLocalGroundReject = false;
+    this->bAllowJumpOnStaleAnimNotifyJumpLock = false;
+    this->PendingEndedActionMovementMaxNum = 4;
     this->bRequestCrouch = false;
     this->bRequestGliding = false;
     this->bRequestJetpackBoost = false;
     this->bRequestSprint = false;
+    this->bNavWalkingSuppressedByDisableFlag = false;
     this->SlowWalkSpeed_Default = 0.00f;
     this->WalkSpeed_Default = 0.00f;
     this->RunSpeed_Default = 0.00f;
@@ -70,6 +75,7 @@ UPalCharacterMovementComponent::UPalCharacterMovementComponent(const FObjectInit
     this->bEnableSwimmingVirtualCapsuleBlock = true;
     this->SwimmingVirtualCapsuleTopHeightFromWaterPlane = 88.00f;
     this->SwimmingMaxAllowedSubmergenceRate = 1.20f;
+    this->PathFollowMinDirectMoveSpeed = 5.00f;
     this->bEnableSwimmingWaterExitStepUpAssist = true;
     this->SwimmingWaterExitStepUpProbeMaxRadius = 150.00f;
     this->SwimmingWaterExitStepUpProbeForwardDistance = 120.00f;
@@ -102,6 +108,9 @@ void UPalCharacterMovementComponent::SetWalkOffLedgesDisableFlag(FName flagName,
 }
 
 void UPalCharacterMovementComponent::SetWalkableFloorAngleOverrides(EPalWalkableFloorAnglePriority Priority, float Angle) {
+}
+
+void UPalCharacterMovementComponent::SetUseWalkSpeedInSwimmingFlag(FName flagName, bool IsEnable) {
 }
 
 void UPalCharacterMovementComponent::SetupDatabaseSpeedByCharacterId(APalCharacter* InCharacter, FName charaID) {
@@ -218,6 +227,9 @@ void UPalCharacterMovementComponent::SetBlowVelocityDisableFlag(FName flagName, 
 void UPalCharacterMovementComponent::SetAirControlXYMultiplier(FName flagName, float Rate) {
 }
 
+void UPalCharacterMovementComponent::SetActionWalkVelocity(FName flagName, bool IsEnable, const FVector& WalkVelocity) {
+}
+
 void UPalCharacterMovementComponent::SetActionInterrupt_ToServer_Implementation(EPalCharacterMovementCustomMode InCustomMode, bool InInterrupt) {
 }
 
@@ -231,6 +243,9 @@ void UPalCharacterMovementComponent::RequestTemporaryAcceleration() {
 }
 
 void UPalCharacterMovementComponent::RemoveWalkableFloorAngleOverrides(EPalWalkableFloorAnglePriority Priority) {
+}
+
+void UPalCharacterMovementComponent::RemoveNavWalkDisableForAction(FName flagName) {
 }
 
 void UPalCharacterMovementComponent::OverrideLastLandingLocation(const FVector& FootLocation) {
@@ -261,6 +276,10 @@ void UPalCharacterMovementComponent::MergeLastLandingLocationCache(const UPalCha
 }
 
 void UPalCharacterMovementComponent::Jump() {
+}
+
+bool UPalCharacterMovementComponent::IsUseWalkSpeedInSwimming() const {
+    return false;
 }
 
 bool UPalCharacterMovementComponent::IsTickOptimizationDisabled() const {
@@ -383,6 +402,10 @@ bool UPalCharacterMovementComponent::IsComponentTickSuppressed() const {
     return false;
 }
 
+bool UPalCharacterMovementComponent::IsClimbingEndedByJump() const {
+    return false;
+}
+
 bool UPalCharacterMovementComponent::IsClimbing() const {
     return false;
 }
@@ -392,6 +415,10 @@ bool UPalCharacterMovementComponent::IsCancelJump() const {
 }
 
 bool UPalCharacterMovementComponent::IsBlowVelocityDisabled() const {
+    return false;
+}
+
+bool UPalCharacterMovementComponent::IsActionWalkVelocity() const {
     return false;
 }
 
@@ -518,6 +545,10 @@ bool UPalCharacterMovementComponent::CanGainSP() const {
 }
 
 bool UPalCharacterMovementComponent::CanDashSwimming() const {
+    return false;
+}
+
+bool UPalCharacterMovementComponent::ApplyNavWalkDisableForAction(FName flagName) {
     return false;
 }
 

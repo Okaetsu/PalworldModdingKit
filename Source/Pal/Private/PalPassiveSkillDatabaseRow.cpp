@@ -35,5 +35,6 @@ FPalPassiveSkillDatabaseRow::FPalPassiveSkillDatabaseRow() {
     this->AddAccessory = false;
     this->IsStackablePartnerSkillBySameTribe = false;
     this->Category = EPalPassiveCategory::SortDisplayable;
+    this->IsNotStackableSameRow = false;
 }
 

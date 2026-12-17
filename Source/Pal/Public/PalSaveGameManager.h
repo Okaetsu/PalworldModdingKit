@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
 #include "Engine/EngineTypes.h"
 #include "SocialId.h"
@@ -19,6 +20,7 @@ class UPalGameWorldDataSaveInterface;
 class UPalAutoSaveDisabler;
 class UPalLocalWorldSaveGame;
 class UPalWorldOptionSaveGame;
+class UPalWorldPlayerSaveGame;
 class UPalWorldSaveGame;
 
 UCLASS(Blueprintable, Config=Game)
@@ -78,6 +80,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UPalWorldSaveGame* LoadedWorldSaveData;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<FGuid, UPalWorldPlayerSaveGame*> CachedPlayerSaveDataForWorldLoad;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bIsLoadedLocalWorldSaveData;

@@ -8,7 +8,7 @@
 #include "PalKeyConfigSettings.h"
 #include "PalPlayerInput.generated.h"
 
-UCLASS(Blueprintable, NonTransient)
+UCLASS(Blueprintable, MinimalAPI, NonTransient)
 class UPalPlayerInput : public UPlayerInput {
     GENERATED_BODY()
 public:

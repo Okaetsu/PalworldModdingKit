@@ -57,6 +57,9 @@ public:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void RemovePlayerFromArena_ToClient(UPalIndividualCharacterParameter* RemovePlayeParameter, bool bIsComplete);
     
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RematchSoloMode_ToServer(const FGuid& ArenaInstanceId);
+    
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReceiveMyWorldArenaRank(FPalArenaWorldRankingRecord RankInfo);
     

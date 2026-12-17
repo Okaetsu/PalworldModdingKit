@@ -38,6 +38,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float RequiredRange;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIgnoreCountWhileOwnerDead;
+    
 public:
     UPalQuestBlock_CountKillEnemy();
 

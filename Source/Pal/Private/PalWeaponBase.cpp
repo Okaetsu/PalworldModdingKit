@@ -31,6 +31,9 @@ APalWeaponBase::APalWeaponBase(const FObjectInitializer& ObjectInitializer) : Su
     this->OverrideAnimRateScale = 1.00f;
     this->IsOverrideTargetRayCastMaxDegree = false;
     this->OverrideTargetRayCastMaxDegree = 30.00f;
+    this->JetpackGliderWeaponChangeShootBlockTime = 0.00f;
+    this->bSeparateDisplayOffsetByMount = false;
+    this->bUseItemVisualForDisplay = false;
     this->ShootBlurMaterialDynamic = NULL;
     this->ownWeaponStaticData = NULL;
     this->ownWeaponDynamicData = NULL;
@@ -44,6 +47,9 @@ APalWeaponBase::APalWeaponBase(const FObjectInitializer& ObjectInitializer) : Su
     this->BackWeaponClass = NULL;
     this->BackWeaponModel = NULL;
     this->LoadoutSelectorIndex = 0;
+}
+
+void APalWeaponBase::UpdateWeaponActorTickEnabled() {
 }
 
 void APalWeaponBase::UnbindGetWeaponDamageDelegate() {
@@ -136,6 +142,10 @@ void APalWeaponBase::OnAttachWeapon_Implementation(AActor* attachActor) {
 
 
 bool APalWeaponBase::IsWeaponOwnerLocallyControlled() const {
+    return false;
+}
+
+bool APalWeaponBase::IsWeaponActorTickRequiredWhileUnequipped_Implementation() const {
     return false;
 }
 

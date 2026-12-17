@@ -15,6 +15,8 @@ UPalFishingComponent::UPalFishingComponent(const FObjectInitializer& ObjectIniti
     this->bIsPalSkillAdviceTarget = false;
     this->bIsHitInputAccepting = false;
     this->bIsSpotAiming = false;
+    this->CutsceneWaterExtraLiftHeight = 0.00f;
+    this->CutsceneRideFootOffsetZ = 0.00f;
 }
 
 void UPalFishingComponent::SetCurrentFishingRodModule(UPalFishingRodModule* InFishingRodModule) {
@@ -116,6 +118,14 @@ int32 UPalFishingComponent::GetPlayerInputFishingDirection() const {
 
 UPalFishingRodModule* UPalFishingComponent::GetFishingRodModule() const {
     return NULL;
+}
+
+float UPalFishingComponent::GetCutsceneWaterLiftHeight(const FVector& FootOffset) const {
+    return 0.0f;
+}
+
+FVector UPalFishingComponent::GetCutsceneOriginLocation(const FVector& FootOffset) const {
+    return FVector{};
 }
 
 void UPalFishingComponent::FinishShowCutscene() {

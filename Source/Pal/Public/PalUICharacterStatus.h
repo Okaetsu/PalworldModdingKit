@@ -14,6 +14,9 @@ public:
 
 protected:
     UFUNCTION(BlueprintCallable)
+    void TogglePartnerSkillSealed(UPalIndividualCharacterHandle* TargetHandle);
+    
+    UFUNCTION(BlueprintCallable)
     void ToggleFavoritePal(UPalIndividualCharacterHandle* targetHandle);
     
     UFUNCTION(BlueprintCallable)

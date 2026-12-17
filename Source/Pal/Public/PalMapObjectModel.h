@@ -24,6 +24,7 @@ class UPalMapObjectConcreteModelBase;
 class UPalMapObjectModelConnectorBase;
 class UPalMapObjectModelEffect;
 class UPalMapObjectModelPaint;
+class UPalMapObjectModelRepair;
 class UPalWorkAssign;
 class UPalWorkBase;
 
@@ -118,6 +119,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid RepairWorkId;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPalMapObjectModelRepair* Repair;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid OwnerSpawnerLevelObjectInstanceId;

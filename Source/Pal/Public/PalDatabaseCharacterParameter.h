@@ -65,6 +65,9 @@ protected:
     UDataTable* CharacterIconDataTable;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FString> CharacterIconVariantPrefixes;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UDataTable* CharacterSkinIconDataTable;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -164,7 +167,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetUseBossHPGauge(FName RowName);
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure)
     EPalTribeID GetTribe(FName RowName);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -289,6 +292,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetCraftSpeed(const UPalIndividualCharacterParameter* IndividualParameter) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TSoftObjectPtr<UTexture2D> GetCharacterIconTextureWithSkin(const FName CharacterID, const FName SkinName) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FSoftObjectPath GetCharacterIconTexturePath(const FName CharacterID) const;

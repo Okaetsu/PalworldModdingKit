@@ -71,6 +71,9 @@ private:
     bool bIsSelectedInitMapPoint;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bHasUnfinishedOpening;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bShouldSaveOnNextTime;
     
     UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))

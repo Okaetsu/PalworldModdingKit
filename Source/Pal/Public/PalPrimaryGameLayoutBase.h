@@ -2,7 +2,9 @@
 #include "CoreMinimal.h"
 #include "PrimaryGameLayout.h"
 #include "UObject/NoExportTypes.h"
+#include "Components/SlateWrapperTypes.h"
 #include "EPalFadeWidgetLayerType.h"
+#include "EPalWazaCustomKeyGuideType.h"
 #include "PalUICommonItemInfoDisplayData.h"
 #include "PalUICommonRewardDisplayData.h"
 #include "PalUICommonWarningDisplayData.h"
@@ -24,6 +26,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void ShowElementMatchUI(UWidget* RelativeWidget, const FVector2D& AnchorPosition);
+    
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void ShowCustomWazaKeyGuide(EPalWazaCustomKeyGuideType KeyGuideType);
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void ShowCommonWarning(const FPalUICommonWarningDisplayData& WarningDisplayData);
@@ -51,6 +56,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void HideElementMatchUI();
+    
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void HideCustomWazaKeyGuide();
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void HideCommonWarning(const FGuid PreserveID);

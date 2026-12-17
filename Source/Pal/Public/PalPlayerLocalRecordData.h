@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
 #include "EPalPlayerInventoryType.h"
 #include "EPalTribeID.h"
@@ -68,6 +69,9 @@ public:
     TMap<FName, bool> Local_NpcPalCaptureRewardCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool Local_ImportedWorldTreeDragonOtomoFromGPS;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FPalArenaRule Local_ArenaRule;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -75,6 +79,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TArray<FPalOtomoLoadoutData> Local_OtomoLoadoutSaveData;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FPalOtomoLoadoutData> Local_BaseCampLoadoutSaveData;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<FPalInstanceID, int32> Local_MaxFriendshipPalIds;
@@ -100,13 +107,31 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TArray<FName> Local_IgnoreMaskBossSpawnerNames;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool Local_RecyclerIncludeBaseCampRelics;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool Local_IncubatorIncludeBaseCampEgg;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<FGuid, bool> Local_CraneGameBGMMuteFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool Local_bCheckedGameClearRecord;
+    
     UPalPlayerLocalRecordData();
 
+    UFUNCTION(BlueprintCallable)
+    void TryAddPalEncountFlags(const EPalTribeID InTribeID);
+    
     UFUNCTION(BlueprintCallable)
     void ResetQuickStackExceptList();
     
     UFUNCTION(BlueprintCallable)
     void RemoveQuickStackExceptId(const FName StaticItemId);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetImportedWorldTreeDragonOtomoFromGPS() const;
     
     UFUNCTION(BlueprintCallable)
     bool AddQuickStackExceptId(const FName StaticItemId);

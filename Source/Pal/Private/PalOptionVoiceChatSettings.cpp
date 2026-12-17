@@ -7,5 +7,7 @@ FPalOptionVoiceChatSettings::FPalOptionVoiceChatSettings() {
     this->VoiceChatOutputVolume = 100.00f;
     this->bVoiceChatPushToTalk = false;
     this->VoiceChatTokenType = 0;
+    this->bHasDiscordAccountLinkState = false;
+    this->bDiscordAccountLinked = false;
 }
 

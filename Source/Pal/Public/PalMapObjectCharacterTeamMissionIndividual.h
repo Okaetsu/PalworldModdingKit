@@ -1,6 +1,5 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "EPalTribeID.h"
 #include "PalMapObjectCharacterTeamMissionIndividual.generated.h"
 
 USTRUCT(BlueprintType)
@@ -8,7 +7,7 @@ struct FPalMapObjectCharacterTeamMissionIndividual {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    EPalTribeID TribeId;
+    FName CharacterID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     int32 Level;
@@ -18,6 +17,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     int32 Strength;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FName UniqueNPCID;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FName SkinName;
     
     PAL_API FPalMapObjectCharacterTeamMissionIndividual();
 };

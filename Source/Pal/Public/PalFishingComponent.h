@@ -169,6 +169,12 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bIsSpotAiming;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float CutsceneWaterExtraLiftHeight;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float CutsceneRideFootOffsetZ;
+    
 public:
     UPalFishingComponent(const FObjectInitializer& ObjectInitializer);
 
@@ -274,6 +280,14 @@ private:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalFishingRodModule* GetFishingRodModule() const;
     
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetCutsceneWaterLiftHeight(const FVector& FootOffset) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FVector GetCutsceneOriginLocation(const FVector& FootOffset) const;
+    
+private:
     UFUNCTION(BlueprintCallable)
     void FinishShowCutscene();
     

@@ -2,9 +2,12 @@
 #include "CoreMinimal.h"
 #include "CommonPlayerController.h"
 #include "UObject/NoExportTypes.h"
+#include "Engine/EngineTypes.h"
 #include "Engine/HitResult.h"
 #include "ActionDynamicParameter.h"
 #include "DelegateTickFunction.h"
+#include "EPalCharacterMovementCustomMode.h"
+#include "EPalDeadType.h"
 #include "EPalGlobalStorageImportResult.h"
 #include "EPalGroupOperationResult.h"
 #include "EPalGuildJoinRequestConfirm.h"
@@ -91,6 +94,7 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnPressedMoveForwardDelegate, float, InputValue, bool, IsController);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPressedJumpDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPressConstructionMenuButtonDelegate);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerAimStateChanged, bool, bIsAiming);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnNPCTalkEndInServerDelegate, UPalNPCTalkFlowComponent*, TalkFlowComponent, const FName&, UniqueNPCID);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNotifyUnableToPlaySkillDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNotifyRideWallStopDelegate);
@@ -99,7 +103,7 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLongPressedSpawnPalButtonDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInteractDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnEndSelectiongBulletDelegate);
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCoopRequestDelegate);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCoopRequestDelegate, bool, IsSubCoop);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCoopReleaseDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnAntiAirMissleAttackDelegate, FVector, AttackerLocation, bool, IsEnable, FGuid, AttackerID);
     
@@ -162,6 +166,9 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnAntiAirMissleAttackDelegate OnAntiAirMissleAttack;
     
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPlayerAimStateChanged OnPlayerAimStateChangedDelegate;
+    
 private:
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnPressedThrowPalButtonDelegate OnPressedThrowPalButtonDelegate;
@@ -203,6 +210,9 @@ public:
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UCurveFloat* RecoilCurve;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TWeakObjectPtr<AActor> LastSentRiderReticleTarget;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector TimerGaugeDisplayOffset;
@@ -305,6 +315,9 @@ private:
     void TryExecuteDirectAttackOrder();
     
 public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void TogglePartnerSkillSealed_ToServer(const FPalInstanceID& InstanceId);
+    
     UFUNCTION(BlueprintCallable)
     void ThrowPalByOutSide(AActor* PreOtomoPal, UPalIndividualCharacterHandle* PreHandle);
     
@@ -385,6 +398,11 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetSneakBonusFlagForSphere(APalSphereBodyBase* Target, bool isSneak);
     
+private:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void SetRiderReticleTarget_ToServer(AActor* TargetActor);
+    
+public:
     UFUNCTION(BlueprintCallable, Server, Unreliable)
     void SetRiderRelativeRotation_ToServer(FRotator Rotator);
     
@@ -396,6 +414,9 @@ protected:
     void SetHoldOtomo(int32 HoldID, UPalIndividualCharacterHandle* OtomoHandle);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void SetFlightRestrictionFlag(FName flagName, bool bIsRestrict, float MaxHeightAboveSurface, float RiseSpeedScale, float FalloffRate);
+    
     UFUNCTION(BlueprintCallable)
     void SetDisableThrowPalFlag(FName flagName, bool isDisable);
     
@@ -492,7 +513,7 @@ public:
     void RequestSwapBetweenDimensionStorageAndPalStorage_ToServer(int32 DimensionStorageDataIndex, int32 PalStorageDataIndex);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void RequestStartNPCTalkFlow(UPalNPCTalkFlowComponent* TalkFlowComponent);
+    void RequestStartNPCTalkFlow(UPalNPCTalkFlowComponent* TalkFlowComponent, const int32 RequestId);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestSortDimensionStorage_ToServer(const FPalCharacterContainerSortInfo& SortInfo);
@@ -521,9 +542,6 @@ public:
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestMoveToWorker_ToServer(APalCharacter* TargetCharacter);
-    
-    UFUNCTION(BlueprintCallable, Reliable, Server)
-    void RequestLiftupThrow_ToServer(AActor* Target);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestLiftup_ToServer(APalCharacter* TargetCharacter);
@@ -699,7 +717,7 @@ private:
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnStartCoopRequest();
+    void OnStartCoopRequest(const bool IsSubCoop);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -819,6 +837,9 @@ protected:
     
 private:
     UFUNCTION(BlueprintCallable)
+    void OnChangeMovementMode(UPalCharacterMovementComponent* MovementComponent, TEnumAsByte<EMovementMode> prevMode, TEnumAsByte<EMovementMode> newMode, EPalCharacterMovementCustomMode PrevCustomMode, EPalCharacterMovementCustomMode NewCustomMode);
+    
+    UFUNCTION(BlueprintCallable)
     void OnChangeKeyboardOption(const FPalOptionKeyboardSettings& PrevSettings, const FPalOptionKeyboardSettings& NewSettings);
     
 protected:
@@ -837,6 +858,9 @@ public:
     void NotifyTimeoutDimensionLocker();
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifySurrenderAcceptedWhileDeadInRaidBossArea_ToClient();
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyRideWallStop_ToClient();
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
@@ -846,7 +870,7 @@ public:
     void NotifyOilrigGoalCrateOpen_ToClient();
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
-    void NotifyNPCTalkToken(UPalNPCTalkFlowComponent* TalkFlowComponent, const FGuid& NewToken, const int32 TalkCount);
+    void NotifyNPCTalkToken(UPalNPCTalkFlowComponent* TalkFlowComponent, const FGuid& NewToken, const int32 TalkCount, const int32 RequestId);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyNickNameUpdated_ToClient(FGuid PlayerUId, const FString& PlayerName, FGuid GroupId, const FString& GuildName);
@@ -869,6 +893,9 @@ public:
     void NotifyFailedStartRaidByOverConcurrentStageLimitation_ToClient();
     
 private:
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifyEndLiftupCampPal_ToClient(APalCharacter* TargetCharacter);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void NotifyConfirmRequestGuild_ToServer(const FGuid& FlowUniqueId, const bool bResponse);
     
@@ -903,6 +930,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsOtomoPartnerSkillCanTrigger() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFlightRestricted() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCooping() const;
@@ -1008,10 +1038,19 @@ public:
     void Debug_TeleportToNearestCamp();
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Debug_TeleportToLastLandingLocation_ToServer();
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_TeleportToBotLocation(int32 botIndex);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_TeleportToBotCamp(int32 botIndex);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Debug_TeleportNearestPlayerToMe_ToServer();
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Debug_Teleport_ToServer(const FVector& Location, const FQuat& Rotation);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_Teleport2D_FixedZ(const FVector& Location);
@@ -1026,6 +1065,9 @@ public:
     void Debug_SetStatusPoint_ToServer(FName StatusPointName, int32 StatusLevel);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Debug_SetPawnLocation_ToServer(const FVector& NewLocation);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_SetPalWorldTimeScale(float Rate);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
@@ -1034,8 +1076,11 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_SetPalCaptureNumRecordAll(const int32 CaptureNum);
     
-    UFUNCTION(BlueprintCallable, Reliable, Server)
+    UFUNCTION(Reliable, Server)
     void Debug_SetPalCaptureNumRecord(const EPalTribeID TribeId, const int32 CaptureNum);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Debug_SetNullifyHPDamageByOwnAttack_ToServer(bool bIsNullify);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_SetFPSForServer(float fps);
@@ -1127,6 +1172,9 @@ public:
     void Debug_AddExpForALLPlayer_ToServer(int32 addExp);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void DamageReactionComponent_SlipDamage_ToServer_ToSelfPlayer(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, AActor* Causer);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void DamageReactionComponent_ProcessDeath_ToServer_ToSelfPlayer();
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
@@ -1161,6 +1209,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void ChangeSpectateMoveSpeed(int32 Direction);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanRideAimingWazaOverride() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanPlayWhistleForRideCall() const;

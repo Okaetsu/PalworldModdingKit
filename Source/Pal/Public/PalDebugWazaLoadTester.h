@@ -1,42 +1,52 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
 #include "EPalWazaID.h"
-#include "PalCharacterStatusRank.h"
-#include "PalDataTableRowName_PalMonsterData.h"
-#include "PalDataTableRowName_PassiveSkillData.h"
-#include "PalDebugOtomoPalInfo.generated.h"
+#include "PalDebugWazaLoadTester.generated.h"
 
-USTRUCT(BlueprintType)
-struct FPalDebugOtomoPalInfo {
+UCLASS(Blueprintable)
+class PAL_API APalDebugWazaLoadTester : public AActor {
     GENERATED_BODY()
 public:
+private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FPalDataTableRowName_PalMonsterData PalName;
+    FName CharacterID;
+    
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalWazaID WazaID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 Level;
+    int32 SpawnNum;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 Rank;
+    float WazaIntervalSeconds;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 TalentLevel;
+    int32 WarmupCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<EPalWazaID> WazaList;
+    int32 SpawnLevel;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalDataTableRowName_PassiveSkillData> PassiveSkill;
+    float FormationDistance;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalCharacterStatusRank> StatusRank;
+    float FormationSpacing;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    int32 FriendshipRank;
+    int32 FormationColumns;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool bIsAwakening;
+    float SpawnRetrySeconds;
     
-    PAL_API FPalDebugOtomoPalInfo();
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SpawnTimeoutSeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PollIntervalSeconds;
+    
+public:
+    APalDebugWazaLoadTester(const FObjectInitializer& ObjectInitializer);
+
 };
 

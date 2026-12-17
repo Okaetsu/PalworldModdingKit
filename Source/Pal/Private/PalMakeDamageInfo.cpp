@@ -36,5 +36,6 @@ FPalMakeDamageInfo::FPalMakeDamageInfo() {
     this->bCannotKill = false;
     this->bIsLastBullet = false;
     this->bIsPartnerSkillAttackBullet = false;
+    this->bIsPassiveSkillAttack = false;
 }
 

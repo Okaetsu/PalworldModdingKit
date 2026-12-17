@@ -36,8 +36,10 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeSprint, UPalCharacterMovementComponent*, Component, bool, IsInSprint);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeSliding, UPalCharacterMovementComponent*, Component, bool, IsInSliding);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeGroundType, TEnumAsByte<EPhysicalSurface>, CurrentGroundType);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeFlyDash, UPalCharacterMovementComponent*, Component, bool, IsInFlyDash);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeDashSwim, UPalCharacterMovementComponent*, Component, bool, IsInDashSwim);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeCrouch, UPalCharacterMovementComponent*, Component, bool, IsInCrouch);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeClimbing, bool, IsInClimbing);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCancelJumpDelegate, UPalCharacterMovementComponent*, Component);
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -62,10 +64,16 @@ public:
     FOnChangeDashSwim OnChangeDashSwimDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnChangeFlyDash OnChangeFlyDashDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeSliding OnChangeSlidingDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeSwimming OnChangeSwimmingDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnChangeClimbing OnChangeClimbingDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnEnterWater OnEnterWaterDelegate;
@@ -175,6 +183,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float FlyingRideDescentSpeedMultiplier;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float FlightRestrictionRiseScale;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float FlightRestrictionDescentScale;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<int32, float> OverrideJumpZVelocityMap;
     
@@ -195,6 +209,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bProtectNavWalkingFromLocalGroundReject;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAllowJumpOnStaleAnimNotifyJumpLock;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 PendingEndedActionMovementMaxNum;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -264,6 +284,9 @@ private:
     FFlagContainer DisableOtomoBattleSpeedFlag;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FFlagContainer UseWalkSpeedInSwimmingFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bRequestCrouch;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -289,6 +312,15 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FFlagContainer NavWalkDisableFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bNavWalkingSuppressedByDisableFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FFlagContainer ActionWalkVelocityFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FVector ActionWalkVelocity;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FFlagContainer NavWalkingRayContinuityCheckFlag;
@@ -404,6 +436,9 @@ public:
     float SwimmingMaxAllowedSubmergenceRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PathFollowMinDirectMoveSpeed;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bEnableSwimmingWaterExitStepUpAssist;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -474,6 +509,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetWalkableFloorAngleOverrides(EPalWalkableFloorAnglePriority Priority, float Angle);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetUseWalkSpeedInSwimmingFlag(FName flagName, bool IsEnable);
     
     UFUNCTION(BlueprintCallable)
     void SetupDatabaseSpeedByCharacterId(APalCharacter* InCharacter, FName charaID);
@@ -591,6 +629,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetAirControlXYMultiplier(FName flagName, float Rate);
     
+    UFUNCTION(BlueprintCallable)
+    void SetActionWalkVelocity(FName flagName, bool IsEnable, const FVector& WalkVelocity);
+    
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void SetActionInterrupt_ToServer(EPalCharacterMovementCustomMode InCustomMode, bool InInterrupt);
     
@@ -605,6 +646,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void RemoveWalkableFloorAngleOverrides(EPalWalkableFloorAnglePriority Priority);
+    
+    UFUNCTION(BlueprintCallable)
+    void RemoveNavWalkDisableForAction(FName flagName);
     
     UFUNCTION(BlueprintCallable)
     void OverrideLastLandingLocation(const FVector& FootLocation);
@@ -639,6 +683,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void Jump();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsUseWalkSpeedInSwimming() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsTickOptimizationDisabled() const;
@@ -731,6 +778,9 @@ public:
     bool IsComponentTickSuppressed() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsClimbingEndedByJump() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsClimbing() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -738,6 +788,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsBlowVelocityDisabled() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsActionWalkVelocity() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAboveWater() const;
@@ -836,6 +889,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanDashSwimming() const;
+    
+    UFUNCTION(BlueprintCallable)
+    bool ApplyNavWalkDisableForAction(FName flagName);
     
 };
 

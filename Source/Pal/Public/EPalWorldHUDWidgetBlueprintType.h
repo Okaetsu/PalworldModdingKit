@@ -36,5 +36,6 @@ enum class EPalWorldHUDWidgetBlueprintType : uint8 {
     RelicRecycler,
     Clinic,
     FishingRodRequired,
+    MapObjectLabel,
 };
 

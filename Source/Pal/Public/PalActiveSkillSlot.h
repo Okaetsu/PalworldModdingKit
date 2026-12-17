@@ -104,6 +104,12 @@ public:
     TMap<int32, UPalActiveSkill*> GetSkillMap() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPalActiveSkill* GetRideAmingOverrideSkill() const;
+    
+    UFUNCTION(BlueprintPure)
+    EPalWazaID GetRideAimingWazaID() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetMinRange(int32 SlotId) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

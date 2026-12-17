@@ -5,5 +5,6 @@ FSkillEffectSpawnParameter::FSkillEffectSpawnParameter() {
     this->SkillEffectClass = NULL;
     this->bAttachToOwner = false;
     this->AttachLocationType = EPalBodyLocationType::BulletMuzzle;
+    this->LockTargetRotate = false;
 }
 

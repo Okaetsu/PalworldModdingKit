@@ -34,6 +34,9 @@ public:
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool AllowContextMenu;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bPassDPadToNavigation;
+    
     UPROPERTY(AdvancedDisplay, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVirtualKeyboardOptions VirtualKeyboardOptions;
     
@@ -56,6 +59,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetText(FText InText);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetPassDPadToNavigation(bool bInPassDPadToNavigation);
     
     UFUNCTION(BlueprintCallable)
     void SetIsReadOnly(bool bReadOnly);

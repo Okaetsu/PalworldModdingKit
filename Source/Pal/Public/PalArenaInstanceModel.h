@@ -82,6 +82,9 @@ private:
     UDataLayerAsset* ReservedDataLayerAsset;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSoloRematchPending;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 InBattleTime;
     
 public:

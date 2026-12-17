@@ -14,6 +14,7 @@
 
 class AController;
 class APalBaseCampInvasionDetector;
+class APalCharacter;
 class UDataTable;
 class UPalAIActionBaseCampDefenseBase;
 class UPalAIActionCompositeBase;
@@ -105,6 +106,24 @@ private:
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 BaseCampTickInvokeMaxNumInOneTick;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxDirtyContainersPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxDemandWakeupsPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxRetryFacilitiesPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxRetryQueueScansPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxAtomicMovesPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxImmediateRetriesBeforeNormal;
+    
 public:
     UPalBaseCampManager();
 
@@ -128,6 +147,9 @@ private:
     void OnCreateMapObjectModelInServer(UPalMapObjectModel* CreatedModel, const FVector& Location);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsBaseCampSpecialWorker(const APalCharacter* Character) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalBaseCampModel* GetNearestBaseCamp(const FVector& Location) const;
     

@@ -19,6 +19,7 @@
 #include "EPalDialogType.h"
 #include "EPalDipType.h"
 #include "EPalElementType.h"
+#include "EPalHeadFxPlacement.h"
 #include "EPalLimitVolumeFlag.h"
 #include "EPalLocalizeTextCategory.h"
 #include "EPalLogFormatType.h"
@@ -439,6 +440,9 @@ public:
     UFUNCTION(BlueprintCallable)
     static void ProcessDamageAndPlayEffects(AActor* Attacker, AActor* Defender, const FPalMakeDamageInfo& NewMakeDamageInfo);
     
+    UFUNCTION(BlueprintCallable)
+    static void PrepareNiagaraSystem(UNiagaraComponent* NiagaraComponent);
+    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static bool PointOvelapLimitVolume(const UObject* WorldContextObject, EPalLimitVolumeFlag LimitVolumeFlag, FVector Location);
     
@@ -452,7 +456,7 @@ public:
     static void PlayMontageByFixLength(ACharacter* Character, UAnimMontage* Montange, float FixLength);
     
     UFUNCTION(BlueprintCallable)
-    static bool PlayActionByWazaID(AActor* actionActor, AActor* TargetActor, EPalWazaID WazaID);
+    static bool PlayActionByWazaID(AActor* actionActor, AActor* TargetActor, EPalWazaID WazaID, bool bServerOnly);
     
     UFUNCTION(BlueprintCallable)
     static bool PlayAction(AActor* actionActor, AActor* TargetActor, EPalActionType ActionType);
@@ -492,6 +496,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool LotteryFloat(const float ProbabilityPercentage);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool LotteryByIndividualIdFromActor(const AActor* Actor, const int32 OneInN, const FName Salt);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool LotteryByIndividualId(const FPalInstanceID& IndividualId, const int32 OneInN, const FName Salt);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool LoadServerPassword(const UObject* WorldContextObject, const FString& ServerGUID, FString& OutPassword);
@@ -560,6 +570,9 @@ public:
     static bool IsSteamDeck(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool IsStandingOnActor(const AActor* StandingActor, const AActor* BaseActor);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsSneakAttackSuccessByLocation(const FVector& HitLocation, const AActor* Defender);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -570,6 +583,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool IsServer(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsRideableCharacterID(const UObject* WorldContextObject, FName CharacterID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsRevivingByOtomoPartnerSkill(const APalPlayerCharacter* Player);
@@ -706,6 +722,9 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static bool IsFullBodyEquipment(const UObject* WorldContextObject, const FName& EquipmentBodyName);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsFSRUpscalingSupported(const UObject* WorldContextObject);
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsFriend(const AActor* ActorA, const AActor* ActorB);
     
@@ -745,6 +764,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsElementStrong(EPalElementType AttackType, EPalElementType defenceType);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsEGS(const UObject* WorldContextObject);
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsEditorPreviewActor(AActor* Actor);
     
@@ -753,6 +775,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsDyingPlayer(const APalPlayerCharacter* PlayerCharacter);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsDLSSUpscalingSupported(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsDLSSReflexAvailable();
@@ -878,7 +903,7 @@ public:
     static bool InConeShapAndDitance(FVector SelfLocation, FRotator SelfRotator, FVector TargetLocation, float Degree, float Distance);
     
     UFUNCTION(BlueprintCallable)
-    static void HeadBillboardEffectSetTransform(APalCharacter* Character, USceneComponent* Effect, const FVector AddOffset);
+    static void HeadBillboardEffectSetTransform(APalCharacter* Character, USceneComponent* Effect, const FVector AddOffset, EPalHeadFxPlacement Placement);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool HasSavedServerPassword(const UObject* WorldContextObject, const FString& ServerGUID);
@@ -1112,7 +1137,7 @@ public:
     static float GetPlayerEquipmentPassiveSkillValue(const APalPlayerCharacter* Player, EPalPassiveSkillEffectType EffectType);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static void GetPlayerEquipmentPassiveList(const UObject* WorldContextObject, FGuid PlayerUId, TArray<FName>& outPassiveList);
+    static void GetPlayerEquipmentPassiveList(const UObject* WorldContextObject, FGuid PlayerUId, TArray<FName>& outPassiveList, bool bIncludeFieldBossReward);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static int32 GetPlayerEquipmentHP(const UObject* WorldContextObject, FGuid PlayerUId);
@@ -1227,6 +1252,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static float GetOutPacketLoss(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static float GetOtomoWarpFarDistance(AActor* Otomo);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static float GetOtomoReturnFarDistance(AActor* Otomo);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static UPalOtomoHolderComponentBase* GetOtomoHolderComponent(const UObject* WorldContextObject);
@@ -1446,6 +1477,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static UPalHUDService* GetHUDService(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool GetHeadSleepFxAttachment(APalCharacter* Character, const FVector DefaultRelativeLocation, FName& OutAttachName, FVector& OutRelativeLocation);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static FName GetHairAttachAccessorySocketName(const UObject* WorldContextObject, const FName& HairEquipmentName, const FName& BodyTypeName);
@@ -1779,6 +1813,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static AActor* FindClosestActorToReticle(APalPlayerCharacter* Player, const TArray<AActor*>& Actors);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FString EpicLocaleToCultureName(const UObject* WorldContextObject, const FString& EpicLocale);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static FText EnumToLocalizedText(const UObject* WorldContextObject, const FString& EnumStr, const EPalLocalizeTextCategory TextCategory, const FString& TextIdPrefix);

@@ -22,13 +22,13 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     FPalWorkAssignHandleId HandleId;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_AssignedIndividualId, meta=(AllowPrivateAccess=true))
     FPalInstanceID AssignedIndividualId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     EPalWorkWorkerState State;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_Fixed, meta=(AllowPrivateAccess=true))
     bool bFixed;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
@@ -42,6 +42,14 @@ public:
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+protected:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_Fixed();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_AssignedIndividualId(FPalInstanceID OldAssignedIndividualId);
+    
+public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsWorking() const;
     
