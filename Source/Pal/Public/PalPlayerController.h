@@ -635,10 +635,10 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestAddDimensionStorageData_ToServer(const TArray<int32>& OriginalPalStorageDataIndexArray, int32 RootPageIndex);
     
-    UFUNCTION(BlueprintCallable, Reliable, Server)
+    UFUNCTION(Reliable, Server, meta=(EnableBPCallableIfPalUE))
     void ReplaceEquipWaza_ToServer(const FPalInstanceID& InstanceId, const EPalWazaID OldWaza, const EPalWazaID NewWaza);
 
-    UFUNCTION(BlueprintCallable, Reliable, Server)
+    UFUNCTION(Reliable, Server, meta=(EnableBPCallableIfPalUE))
     void RemoveEquipWaza_ToServer(const FPalInstanceID& InstanceId, const EPalWazaID TargetWaza);
     
 private:
@@ -1076,7 +1076,7 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_SetPalCaptureNumRecordAll(const int32 CaptureNum);
     
-    UFUNCTION(Reliable, Server)
+    UFUNCTION(Reliable, Server, meta=(EnableBPCallableIfPalUE))
     void Debug_SetPalCaptureNumRecord(const EPalTribeID TribeId, const int32 CaptureNum);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
@@ -1248,7 +1248,7 @@ public:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void AddHardcorePlayerDeathLog_Client(const FPalKillLogDisplayData& DeathLogData);
     
-    UFUNCTION(BlueprintCallable, Reliable, Server)
+    UFUNCTION(Reliable, Server, meta=(EnableBPCallableIfPalUE))
     void AddEquipWaza_ToServer(const FPalInstanceID& InstanceId, const EPalWazaID NewWaza);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)

@@ -967,7 +967,7 @@ public:
     UFUNCTION(BlueprintCallable, Exec)
     void PrintAllDataLayerIDHash();
     
-    UFUNCTION(Exec)
+    UFUNCTION(Exec, meta=(EnableBPCallableIfPalUE))
     void PlayOtomoWaza(EPalWazaID WazaID);
     
 protected:

@@ -187,7 +187,7 @@ private:
     void ForceDamageDelegateForCaptureBall(AActor* Attacker);
     
 public:
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     bool DeathDamage_ForSelfDestruct(FVector Velocity, EPalWazaID WazaID);
     
 private:

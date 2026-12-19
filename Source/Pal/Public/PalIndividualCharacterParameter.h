@@ -282,7 +282,7 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_SaveParameter, meta=(AllowPrivateAccess=true))
     FPalIndividualCharacterSaveParameter SaveParameter;
     
-    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_TransientEquipWazaOverride, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Transient, ReplicatedUsing=OnRep_TransientEquipWazaOverride, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TArray<EPalWazaID> TransientEquipWazaOverride;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
@@ -394,7 +394,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetUncapturable(bool bInUncapturable);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     void SetTransientEquipWazaOverride(const TArray<EPalWazaID>& WazaList);
     
     UFUNCTION(BlueprintCallable)
@@ -478,7 +478,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void RemovePassiveSkill(FName SkillId);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     void RemoveEquipWaza(EPalWazaID WazaID);
     
     UFUNCTION(BlueprintCallable)
@@ -638,7 +638,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool HasTransientEquipWazaOverride() const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     bool HasMasteredWaza(EPalWazaID WazaID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -677,7 +677,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FName GetUniqueNPCID() const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     EPalTribeID GetTribeID() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -811,7 +811,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetMaxFullStomach() const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     TArray<EPalWazaID> GetMasteredWaza() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -868,7 +868,7 @@ public:
     UFUNCTION(BlueprintPure)
     int64 GetExp() const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     TArray<EPalWazaID> GetEquipWaza() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -877,7 +877,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FPalIndividualCharacterEquipItemContainerHandler GetEquipItemContainerHandler() const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     TArray<EPalWazaID> GetEquipableWaza() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -994,7 +994,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddFriendShip(int32 Value, bool bApplyPassiveSkill);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     void AddEquipWaza(EPalWazaID WazaID);
     
 };

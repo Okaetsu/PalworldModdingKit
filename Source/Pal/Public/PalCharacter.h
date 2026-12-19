@@ -440,7 +440,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAllActiveSkillCooldownFinished() const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     bool IsActiveSkillCooldownFinished(const EPalWazaID WazaID) const;
     
 protected:

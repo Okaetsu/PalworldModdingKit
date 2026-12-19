@@ -54,7 +54,7 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void ToggleFavoritePalBySlot(const UObject* WorldContextObject, UPalIndividualCharacterSlot* TargetSlot);
     
-    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject", EnableBPCallableIfPalUE))
     static TArray<EPalWazaID> SortWazasByElementAndPower(const UObject* WorldContextObject, const TArray<EPalWazaID>& WazaIDs);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
@@ -174,10 +174,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetWorkerComment(const UObject* WorldContextObject, UPalIndividualCharacterHandle* targetHandle, FText& outName);
     
-    UFUNCTION(BlueprintCallable, BlueprintPure, meta = (WorldContext = "WorldContextObject"))
+    UFUNCTION(BlueprintPure, meta = (WorldContext = "WorldContextObject", EnableBPCallableIfPalUE))
     static void GetWazaName(const UObject* WorldContextObject, EPalWazaID WazaID, FText& outName);
 
-    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject", EnableBPCallableIfPalUE))
     static void GetWazaDesc(const UObject* WorldContextObject, EPalWazaID WazaID, FText& outDesc);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))

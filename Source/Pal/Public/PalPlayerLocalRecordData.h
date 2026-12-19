@@ -14,13 +14,13 @@ UCLASS(Blueprintable)
 class PAL_API UPalPlayerLocalRecordData : public UObject {
     GENERATED_BODY()
 public:
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta = (AllowPrivateAccess = true))
+    UPROPERTY(EditAnywhere, Transient, meta = (AllowPrivateAccess = true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, int32> Local_ActivateOtomoCount;
 
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta = (AllowPrivateAccess = true))
+    UPROPERTY(EditAnywhere, Transient, meta = (AllowPrivateAccess = true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, bool> Local_PalEncountFlag;
 
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, bool> Local_PalDexNewFlag;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -121,7 +121,7 @@ public:
     
     UPalPlayerLocalRecordData();
 
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void TryAddPalEncountFlags(const EPalTribeID InTribeID);
     
     UFUNCTION(BlueprintCallable)

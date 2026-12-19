@@ -29,7 +29,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalKingWhaleBattlePhase, FPalKingWhalePhaseWazaList> PhaseWazaList;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<float, EPalWazaID> InterruptWazaMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -83,7 +83,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName CaptureReplaceTargetCharacterID;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TArray<EPalWazaID> CaptureAdditionalMasteredWaza;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -109,7 +109,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FVector GetBattleOriginLocation() const;
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     bool FindNextWaza(const FVector CenterLocation, TSubclassOf<UPalActionBase>& OutWaza, EPalWazaID& OutWazaID, bool& IsInterrupt);
     
     UFUNCTION(BlueprintCallable)

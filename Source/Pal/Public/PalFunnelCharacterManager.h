@@ -31,7 +31,7 @@ private:
 public:
     UPalFunnelCharacterManager();
 
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     bool SpawnFunnelAndFire(APalCharacter* ActionPal, APalCharacter* OwnerPal, TSubclassOf<APalFunnelCharacter> FunnelClass, TSubclassOf<AController> FunnelControllerClass, EPalWazaID WazaToFire, FVector SpawnOffset, FVector TargetLocation);
     
 private:

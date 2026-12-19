@@ -2,7 +2,9 @@
 #include "Net/UnrealNetwork.h"
 
 UPalCharacterMovementComponent::UPalCharacterMovementComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+#ifdef ENABLE_PALUE_FEATURES
     this->bDisableCheckHalfHeightForStepup = true;
+#endif
     this->bEnableServerDualMoveScopedMovementUpdates = true;
     this->bCanWalkOffLedgesWhenCrouching = true;
     this->DyingMaxSpeed = 100.00f;

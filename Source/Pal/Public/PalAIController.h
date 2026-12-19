@@ -182,7 +182,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsExistPathForLocation_ForBP(const FVector Location, const float AcceptanceRadius) const;
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     bool IsActiveSkillCooldownFinished(const EPalWazaID WazaID) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

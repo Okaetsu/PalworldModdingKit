@@ -2,7 +2,7 @@
 #include "CoreMinimal.h"
 #include "EPalWazaID.generated.h"
 
-UENUM()
+UENUM(meta=(EnableBPTypeIfPalUE))
 enum class EPalWazaID : uint16 {
     None,
     Human_Punch,

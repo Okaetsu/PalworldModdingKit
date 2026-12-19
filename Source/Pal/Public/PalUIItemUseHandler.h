@@ -133,7 +133,7 @@ public:
     void Refresh(bool bKeepDetail);
     
 private:
-    UFUNCTION()
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void OnWazaMachineUsed(UPalIndividualCharacterParameter* IndividualParameter, EPalWazaID WazaID);
     
     UFUNCTION()
@@ -182,7 +182,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static UPalIndividualCharacterHandle* GetLocalPlayerIndividualHandle(const UObject* WorldContextObject);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     EPalWazaID GetCurrentWazaID() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
