@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "AkGameplayTypes.h"
+#include "AkAudioEvent.h"
 #include "UObject/Object.h"
 #include "Engine/HitResult.h"
 #include "PalAmbientSoundLineObject.generated.h"

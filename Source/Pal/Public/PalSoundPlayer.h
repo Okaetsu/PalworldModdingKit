@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "AkGameplayTypes.h"
+#include "AkAudioEvent.h"
 #include "UObject/Object.h"
 #include "UObject/NoExportTypes.h"
 #include "Chaos/ChaosEngineInterface.h"

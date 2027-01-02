@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "AkGameplayTypes.h"
+#include "AkAudioEvent.h"
 #include "UObject/NoExportTypes.h"
 #include "EPalAudioRTPC.h"
 #include "EPalAudioState.h"
