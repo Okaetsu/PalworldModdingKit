@@ -133,9 +133,5 @@ Saved/
 /Engine/Programs/UnrealBuildTool/**
 /LocalBuilds/
 
-# Ignore wwise
-Plugins/Wwise
-Plugins/WwiseNiagara
-
 # Explcitly ignore Mac DS_Store files, regardless of where they are
 .DS_Store
